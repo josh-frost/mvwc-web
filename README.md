@@ -134,7 +134,7 @@ The route only trusts the signed `_id` and re-reads the post itself, ignores dra
 
 ## Dependency Overrides
 
-`overrides` in `package.json` lifts a few transitive packages to their patched releases (same major version, except minimatch) where a dependency still pins a vulnerable one. They come from the Sanity CLI/Studio build tooling and `@tailwindcss/typography`, not code that runs on the live site:
+`overrides` in `package.json` lifts a few transitive packages to their patched releases (same major version, except minimatch and tar) where a dependency still pins a vulnerable one. They come from the Sanity CLI/Studio build tooling and `@tailwindcss/typography`, not code that runs on the live site:
 
 | Override | Pulled in by |
 | --- | --- |
@@ -142,6 +142,8 @@ The route only trusts the signed `_id` and re-reads the post itself, ignores dra
 | `undici@^7` → `^7.30.2` | `sanity` → `@sanity/cli` → `@module-federation/dts-plugin` |
 | `postcss-selector-parser@^6` → `^6.1.6` | `@tailwindcss/typography` |
 | `minimatch@^10` → `^11.0.1` | `sanity` → `@sanity/cli` → `@oclif/core`, and `typescript-eslint`. Only v11 has the fix; both call just `minimatch(path, pattern)`, which v11 keeps, so the major bump is safe. |
+| `tar@^7` → `^8.0.2` | `sanity` → `@sanity/cli` → `skills`, which still requires tar 7. It makes one `tar.x()` call whose options tar 8 still supports. |
+| `ws@^8` → `^8.23.0` | `sanity` → `@sanity/cli` → `@sanity/workbench-cli` → `@module-federation/dts-plugin`, which pins `ws` exactly at a vulnerable 8.21.3 (same major, patch fix only). |
 
 Remove an override once `npm ls <package>` shows the parent already depends on a patched version. The `@types/react` overrides keep type versions in step with the pinned React.
 
