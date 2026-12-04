@@ -39,6 +39,8 @@ npm run seed
 
 Pages and their Sanity data are cached. `<SanityLive />` refreshes that cache only when a visitor's open browser receives the change, so without a webhook, content published while nobody has the site open can stay stale indefinitely. A Sanity webhook calls `/api/revalidate` on every published change, which marks every page for refresh; each page re-renders with fresh content on its next visit.
 
+The site reads published content through Sanity's CDN, which can lag a publish by several seconds. A page re-rendered in that window would keep the old content, so the route refreshes every page again 30 seconds later. Content can therefore take up to about 30 seconds to appear after publishing.
+
 Sanity webhook (sanity.io/manage → API → Webhooks → Create webhook):
 
 | Setting | Value |
