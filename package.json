@@ -20,7 +20,7 @@
     "@radix-ui/react-separator": "^1.1.8",
     "@radix-ui/react-slot": "^1.2.4",
     "@sanity/image-url": "^2.1.1",
-    "@sanity/vision": "^6.19.0",
+    "@sanity/vision": "^6.27.0",
     "botid": "^1.5.11",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -30,7 +30,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "resend": "^6.34.1",
-    "sanity": "^6.19.0",
+    "sanity": "^6.27.0",
     "server-only": "^0.0.1",
     "styled-components": "^6.3.8",
     "tailwind-merge": "^3.4.0"
@@ -54,6 +54,8 @@
     "smol-toml@^1": "^1.9.1",
     "undici@^7": "^7.30.2",
     "postcss-selector-parser@^6": "^6.1.6",
-    "minimatch@^10": "^11.0.1"
+    "minimatch@^10": "^11.0.1",
+    "tar@^7": "^8.0.2",
+    "ws@^8": "^8.23.0"
   }
 }
